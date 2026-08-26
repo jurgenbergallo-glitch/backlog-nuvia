@@ -24,16 +24,18 @@ export const Dashboard = ({ bugs }: { bugs: Bug[] }) => {
   const [resolvedSearch, setResolvedSearch] = useState('');
 
   const stats = useMemo(() => {
-    const total = bugs.length;
+    const validBugs = bugs.filter(b => b.status !== 'Não é bug');
+    const totalValid = validBugs.length;
+    
     const byStatus = COLUMNS.reduce((acc, col) => {
       acc[col] = bugs.filter(b => b.status === col).length;
       return acc;
     }, {} as Record<string, number>);
     
     const resolved = byStatus['Corrigido'] || 0;
-    const resolutionRate = total > 0 ? Math.round((resolved / total) * 100) : 0;
+    const resolutionRate = totalValid > 0 ? Math.round((resolved / totalValid) * 100) : 0;
     
-    return { total, byStatus, resolved, resolutionRate };
+    return { total: totalValid, byStatus, resolved, resolutionRate };
   }, [bugs]);
 
   const severityData = useMemo(() => {
