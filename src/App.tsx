@@ -38,7 +38,7 @@ export default function App() {
   const loadBugsFromCSV = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/backlog_bugs_v7.csv');
+      const response = await fetch('./backlog_bugs_v7.csv');
       const csvText = await response.text();
       
       Papa.parse(csvText, {
