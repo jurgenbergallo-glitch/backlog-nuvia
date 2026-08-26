@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import Papa from 'papaparse';
-import { Search, Filter, Columns, LayoutDashboard, Calendar, CheckCircle2, CheckSquare, Settings } from 'lucide-react';
+import { Search, Filter, Columns, LayoutDashboard, Calendar, CheckCircle2, CheckSquare, Settings, MessageSquareText } from 'lucide-react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { Bug, COLUMNS, SEVERITY_DOT_COLORS, ColumnStatus } from './types';
 import { parseCsvRow } from './utils';
@@ -9,6 +9,8 @@ import { KanbanColumn } from './components/KanbanColumn';
 import { BugModal } from './components/BugModal';
 import { Dashboard } from './components/Dashboard';
 import { ResolvedView } from './components/ResolvedView';
+import { PipelineCRMView } from './components/PipelineCRMView';
+import { ConversationLogView } from './components/ConversationLogView';
 
 export default function App() {
   const [bugs, setBugs] = useState<Bug[]>([]);
@@ -16,7 +18,7 @@ export default function App() {
   const [severityFilter, setSeverityFilter] = useState<string>('Todos');
   const [selectedBug, setSelectedBug] = useState<Bug | null>(null);
   const [loading, setLoading] = useState(true);
-  const [view, setView] = useState<'kanban' | 'dashboard' | 'resolved'>('dashboard');
+  const [view, setView] = useState<'kanban' | 'dashboard' | 'resolved' | 'pipeline' | 'log'>('dashboard');
 
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [spreadsheetId, setSpreadsheetId] = useState<string>(import.meta.env.VITE_GOOGLE_SPREADSHEET_ID || '');
@@ -126,6 +128,12 @@ export default function App() {
            <button onClick={() => setView('kanban')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'kanban' ? 'bg-white/10 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
              <Columns size={18} /> Board
            </button>
+           <button onClick={() => setView('pipeline')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'pipeline' ? 'bg-white/10 text-indigo-400 shadow-sm' : 'text-slate-400 hover:text-indigo-400 hover:bg-white/5'}`}>
+             <Filter size={18} /> Pipeline CRM
+           </button>
+           <button onClick={() => setView('log')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'log' ? 'bg-white/10 text-blue-400 shadow-sm' : 'text-slate-400 hover:text-blue-400 hover:bg-white/5'}`}>
+             <MessageSquareText size={18} /> Log de Conversas
+           </button>
            <button onClick={() => setView('resolved')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'resolved' ? 'bg-white/10 text-emerald-400 shadow-sm' : 'text-slate-400 hover:text-emerald-400 hover:bg-white/5'}`}>
              <CheckSquare size={18} /> Resolvidos
            </button>
@@ -216,6 +224,8 @@ export default function App() {
            )}
            {view === 'dashboard' && <Dashboard bugs={bugs} />}
            {view === 'resolved' && <ResolvedView bugs={bugs} />}
+           {view === 'pipeline' && <PipelineCRMView />}
+           {view === 'log' && <ConversationLogView />}
         </main>
       </div>
       
