@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+body {
+  background-color: #0b0f19;
+  background-image: radial-gradient(circle at 50% -20%, #2b3252 0%, #0b0f19 60%);
+  background-attachment: fixed;
+  color: #e2e8f0;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
