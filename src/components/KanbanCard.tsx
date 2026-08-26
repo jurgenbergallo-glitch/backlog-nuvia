@@ -14,12 +14,12 @@ export const KanbanCard: React.FC<KanbanCardProps> = ({ bug, onClick }) => {
   return (
     <div
       onClick={onClick}
-      className="relative group bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.04] border-t-white/[0.08] backdrop-blur-sm rounded-2xl p-4 mb-3 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-lg"
+      className="relative group bg-[color:var(--sami-gray-100)] hover:bg-white border border-[color:var(--border-color)]   rounded-2xl p-4 mb-3 cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-sm"
     >
       <div className={`absolute top-4 right-4 w-2 h-2 rounded-full ${dotClass}`} title={bug.severity} />
       
       <div className="flex flex-wrap items-center gap-2 mb-3 pr-6">
-        <span className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-medium text-slate-300 uppercase tracking-wider">
+        <span className="px-2.5 py-1 rounded-full bg-[color:var(--sami-gray-100)] text-[10px] font-medium text-[color:var(--text-primary)] uppercase tracking-wider">
           {bug.contact}
         </span>
         {bug.isRecurrence && (
@@ -29,11 +29,11 @@ export const KanbanCard: React.FC<KanbanCardProps> = ({ bug, onClick }) => {
         )}
       </div>
       
-      <h3 className="text-sm font-medium text-slate-200 leading-relaxed mb-4">
+      <h3 className="text-sm font-medium text-[color:var(--text-primary)] leading-relaxed mb-4">
         {shortDescription}
       </h3>
       
-      <div className="flex items-center text-xs text-slate-500 gap-3">
+      <div className="flex items-center text-xs text-[color:var(--text-secondary)] gap-3">
         <span className="flex items-center gap-1.5"><Calendar size={12}/> #{bug.id}</span>
       </div>
     </div>

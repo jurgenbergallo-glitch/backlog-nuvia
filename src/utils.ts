@@ -17,7 +17,7 @@ export function parseCsvRow(row: Record<string, string>): Bug {
     contactInfo: row['Telefone/E-mail']?.trim() || '',
     conversationId: row['ID da conversa']?.trim() || '',
     description: row['O que foi identificado']?.trim() || '',
-    severity: (row['Grau']?.trim() || '—').replace(/^[🔴🟠🟡🟢]\s*/, ''),
+    severity: (row['Grau']?.trim() || '—').replace(/^(🔴|🟠|🟡|🟢)\s*/, ''),
     status: row['Status']?.trim() || 'Aberto',
     solution: row['Solução adotada']?.trim() || '',
     isRecurrence,

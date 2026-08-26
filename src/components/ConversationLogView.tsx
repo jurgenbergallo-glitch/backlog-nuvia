@@ -18,8 +18,8 @@ const ALL_STATUSES = [
 ];
 
 const STATUS_COLORS: Record<string, string> = {
-  'Analisado': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/20',
-  'Pendente': 'bg-orange-500/20 text-orange-300 border-orange-500/20',
+  'Analisado': 'bg-emerald-100 text-emerald-800 border-emerald-300 font-bold',
+  'Pendente': 'bg-orange-100 text-orange-800 border-orange-300 font-bold',
 };
 
 export const ConversationLogView = () => {
@@ -64,21 +64,21 @@ export const ConversationLogView = () => {
     <div className="max-w-[1200px] mx-auto px-8 py-8 h-full overflow-y-auto custom-scrollbar">
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 mb-8">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-3">
+          <h2 className="text-2xl font-bold tracking-tight text-[color:var(--text-primary)] flex items-center gap-3">
             <MessageSquareText className="text-blue-500" />
             Log de Conversas
           </h2>
-          <p className="text-slate-400 mt-1 text-sm">
+          <p className="text-[color:var(--text-secondary)] mt-1 text-sm">
             Histórico e status das conversas extraídas da planilha
           </p>
         </div>
         
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full xl:w-auto">
           {/* Ordenar */}
-          <div className="flex items-center gap-2 bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-2 w-full sm:w-auto">
-            <ArrowDownWideNarrow size={14} className="text-slate-500 shrink-0" />
+          <div className="flex items-center gap-2 bg-white/80 backdrop-blur-xl border border-white/[0.05] rounded-lg px-3 py-2 w-full sm:w-auto">
+            <ArrowDownWideNarrow size={14} className="text-[color:var(--text-secondary)] shrink-0" />
             <select 
-              className="bg-transparent text-slate-300 text-sm outline-none cursor-pointer hover:text-white transition-colors [&>option]:bg-[#1a1d27] w-full"
+              className="bg-transparent text-[color:var(--text-primary)] text-sm outline-none cursor-pointer hover:text-[color:var(--text-primary)] transition-colors [&>option]:bg-white/80 backdrop-blur-xl w-full"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
             >
@@ -88,10 +88,10 @@ export const ConversationLogView = () => {
           </div>
 
           {/* Filtro de Status */}
-          <div className="flex items-center gap-2 bg-white/[0.03] border border-white/[0.05] rounded-lg px-3 py-2 w-full sm:w-auto">
-            <Filter size={14} className="text-slate-500 shrink-0" />
+          <div className="flex items-center gap-2 bg-white/80 backdrop-blur-xl border border-white/[0.05] rounded-lg px-3 py-2 w-full sm:w-auto">
+            <Filter size={14} className="text-[color:var(--text-secondary)] shrink-0" />
             <select 
-              className="bg-transparent text-slate-300 text-sm outline-none cursor-pointer hover:text-white transition-colors [&>option]:bg-[#1a1d27] w-full"
+              className="bg-transparent text-[color:var(--text-primary)] text-sm outline-none cursor-pointer hover:text-[color:var(--text-primary)] transition-colors [&>option]:bg-white/80 backdrop-blur-xl w-full"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >
@@ -105,12 +105,12 @@ export const ConversationLogView = () => {
           {/* Busca */}
           <div className="relative group w-full sm:w-auto">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search size={14} className="text-slate-500 group-focus-within:text-slate-300 transition-colors" />
+              <Search size={14} className="text-[color:var(--text-secondary)] group-focus-within:text-[color:var(--text-primary)] transition-colors" />
             </div>
             <input
               type="text"
               placeholder="Buscar nome, telefone ou ID..."
-              className="bg-white/[0.03] border border-white/[0.05] hover:border-white/[0.1] focus:border-white/[0.2] focus:bg-white/[0.05] text-slate-200 text-sm rounded-lg pl-9 pr-4 py-2 w-full sm:w-64 outline-none transition-all placeholder:text-slate-500"
+              className="bg-white/80 backdrop-blur-xl border border-white/[0.05] hover:border-[color:var(--sami-coral)] focus:border-[color:var(--sami-coral)] focus:bg-white/80 backdrop-blur-xl text-[color:var(--text-primary)] text-sm rounded-lg pl-9 pr-4 py-2 w-full sm:w-64 outline-none transition-all placeholder:text-[color:var(--text-secondary)]"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -119,15 +119,15 @@ export const ConversationLogView = () => {
       </div>
       
       {filteredLogs.length === 0 ? (
-        <div className="text-center py-16 text-slate-500 text-sm border border-dashed border-white/5 rounded-3xl bg-white/[0.01]">
+        <div className="text-center py-16 text-[color:var(--text-secondary)] text-sm border border-dashed border-[color:var(--border-color)] rounded-3xl bg-[color:var(--bg-secondary)]">
           Nenhuma conversa encontrada com os filtros atuais.
         </div>
       ) : (
-        <div className="bg-white/[0.02] border border-white/[0.04] border-t-white/[0.08] backdrop-blur-xl rounded-[24px] shadow-lg overflow-hidden">
+        <div className="bg-white/80 backdrop-blur-xl border border-[color:var(--border-color)]   rounded-[24px] shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-black/20 text-[10px] uppercase tracking-widest text-slate-500 font-semibold border-b border-white/5">
+                <tr className="bg-[color:var(--bg-secondary)] text-[10px] uppercase tracking-widest text-[color:var(--text-secondary)] font-semibold border-b border-[color:var(--border-color)]">
                   <th className="p-5">Contact ID (HubSpot)</th>
                   <th className="p-5">Nome</th>
                   <th className="p-5">Telefone</th>
@@ -135,23 +135,23 @@ export const ConversationLogView = () => {
                   <th className="p-5">Status</th>
                 </tr>
               </thead>
-              <tbody className="text-sm text-slate-300 divide-y divide-white/5">
+              <tbody className="text-sm text-[color:var(--text-primary)] divide-y divide-white/5">
                 {filteredLogs.map(log => (
-                  <tr key={log.id} className="hover:bg-white/[0.02] transition-colors group">
-                    <td className="p-5 font-mono text-slate-400 group-hover:text-slate-300 transition-colors">
+                  <tr key={log.id} className="hover:bg-white/80 backdrop-blur-xl transition-colors group">
+                    <td className="p-5 font-mono text-[color:var(--text-secondary)] group-hover:text-[color:var(--text-primary)] transition-colors">
                       {log.hubspotId}
                     </td>
-                    <td className="p-5 font-medium text-slate-200">
+                    <td className="p-5 font-medium text-[color:var(--text-primary)]">
                       {log.name}
                     </td>
-                    <td className="p-5 text-slate-400">
+                    <td className="p-5 text-[color:var(--text-secondary)]">
                       {log.phone}
                     </td>
-                    <td className="p-5 text-slate-400">
+                    <td className="p-5 text-[color:var(--text-secondary)]">
                       {new Date(log.date).toLocaleDateString('pt-BR')}
                     </td>
                     <td className="p-5">
-                      <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${STATUS_COLORS[log.status] || 'bg-slate-500/20 text-slate-300 border-slate-500/20'}`}>
+                      <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${STATUS_COLORS[log.status] || 'bg-slate-500/20 text-[color:var(--text-primary)] border-slate-500/20'}`}>
                         {log.status}
                       </span>
                     </td>

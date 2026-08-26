@@ -105,36 +105,36 @@ export default function App() {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden font-sans text-slate-200">
+    <div className="flex h-screen overflow-hidden font-sans text-[color:var(--text-primary)]">
       {/* Sidebar */}
-      <aside className="w-64 border-r border-white/5 bg-[#0b0f19]/80 backdrop-blur-2xl flex flex-col z-20">
-        <div className="p-6 flex items-center justify-between font-bold text-lg tracking-tight">
+      <aside className="w-64 border-r border-[color:var(--border-color)] bg-[color:var(--bg-primary)] flex flex-col z-20">
+        <div className="p-6 flex items-center justify-between font-bold text-[length:var(--fs-card-title)] tracking-tight text-[color:var(--text-primary)]">
           <div className="flex items-center gap-3">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shadow-lg">
               <CheckCircle2 size={16} />
             </div>
             Backlog UI
           </div>
-          <button onClick={() => setIsConfiguringSheets(true)} className="text-slate-400 hover:text-white transition-colors" title="Configurar Google Sheets">
+          <button onClick={() => setIsConfiguringSheets(true)} className="text-[color:var(--text-secondary)] hover:text-[color:var(--sami-coral)] transition-colors" title="Configurar Google Sheets">
             <Settings size={18} />
           </button>
         </div>
         
-        <div className="px-4 text-xs font-semibold text-slate-500 mb-2 mt-4 tracking-wider uppercase">Views</div>
+        <div className="px-4 text-[length:var(--fs-meta)] font-semibold text-[color:var(--text-secondary)] mb-2 mt-4 tracking-wider uppercase">Views</div>
         <nav className="flex-1 px-3 space-y-1">
-           <button onClick={() => setView('dashboard')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'dashboard' ? 'bg-white/10 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
+           <button onClick={() => setView('dashboard')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'dashboard' ? 'bg-[color:var(--sami-coral-bg)] text-[color:var(--sami-red-dark)] border-l-4 border-[color:var(--sami-coral)] rounded-l-none -ml-3 pl-6 shadow-sm' : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:bg-[color:var(--bg-tertiary)]'}`}>
              <LayoutDashboard size={18} /> Analytics (Home)
            </button>
-           <button onClick={() => setView('kanban')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'kanban' ? 'bg-white/10 text-white shadow-sm' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
+           <button onClick={() => setView('kanban')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'kanban' ? 'bg-[color:var(--sami-coral-bg)] text-[color:var(--sami-red-dark)] border-l-4 border-[color:var(--sami-coral)] rounded-l-none -ml-3 pl-6 shadow-sm' : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:bg-[color:var(--bg-tertiary)]'}`}>
              <Columns size={18} /> Board
            </button>
-           <button onClick={() => setView('pipeline')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'pipeline' ? 'bg-white/10 text-indigo-400 shadow-sm' : 'text-slate-400 hover:text-indigo-400 hover:bg-white/5'}`}>
+           <button onClick={() => setView('pipeline')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'pipeline' ? 'bg-[color:var(--sami-coral-bg)] text-[color:var(--sami-red-dark)] border-l-4 border-[color:var(--sami-coral)] rounded-l-none -ml-3 pl-6 shadow-sm' : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:bg-[color:var(--bg-tertiary)]'}`}>
              <Filter size={18} /> Pipeline CRM
            </button>
-           <button onClick={() => setView('log')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'log' ? 'bg-white/10 text-blue-400 shadow-sm' : 'text-slate-400 hover:text-blue-400 hover:bg-white/5'}`}>
+           <button onClick={() => setView('log')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'log' ? 'bg-[color:var(--sami-coral-bg)] text-[color:var(--sami-red-dark)] border-l-4 border-[color:var(--sami-coral)] rounded-l-none -ml-3 pl-6 shadow-sm' : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:bg-[color:var(--bg-tertiary)]'}`}>
              <MessageSquareText size={18} /> Log de Conversas
            </button>
-           <button onClick={() => setView('resolved')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'resolved' ? 'bg-white/10 text-emerald-400 shadow-sm' : 'text-slate-400 hover:text-emerald-400 hover:bg-white/5'}`}>
+           <button onClick={() => setView('resolved')} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${view === 'resolved' ? 'bg-[color:var(--sami-coral-bg)] text-[color:var(--sami-red-dark)] border-l-4 border-[color:var(--sami-coral)] rounded-l-none -ml-3 pl-6 shadow-sm' : 'text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)] hover:bg-[color:var(--bg-tertiary)]'}`}>
              <CheckSquare size={18} /> Resolvidos
            </button>
         </nav>
@@ -142,17 +142,17 @@ export default function App() {
         {/* Integration Status Indicator */}
         <div className="p-4 mt-auto">
           {accessToken ? (
-            <div className="text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-3 rounded-xl flex flex-col gap-1.5">
+            <div className="text-[length:var(--fs-badge)] bg-[color:var(--bg-secondary)] border border-[color:var(--border-color)] text-[color:var(--text-primary)] p-3 rounded-xl flex flex-col gap-1.5">
               <span className="font-semibold flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div> Sheets Sync On</span>
-              <span className="text-emerald-500/70 truncate opacity-80" title={spreadsheetId}>{spreadsheetId || "Nenhuma planilha"}</span>
-              <button onClick={() => loadBugsFromSheets()} className="text-emerald-300 hover:text-white mt-1 bg-emerald-500/20 px-2 py-1 rounded transition-colors w-fit">Atualizar</button>
+              <span className="text-[color:var(--text-secondary)] truncate" title={spreadsheetId}>{spreadsheetId || "Nenhuma planilha"}</span>
+              <button onClick={() => loadBugsFromSheets()} className="text-[color:var(--sami-white)] bg-[color:var(--sami-coral)] hover:bg-[color:var(--sami-coral-light)] mt-1 px-3 py-1.5 rounded-lg transition-colors w-fit font-medium">Atualizar</button>
             </div>
           ) : (
-            <div className="text-xs bg-white/5 border border-white/10 text-slate-400 p-3 rounded-xl">
+            <div className="text-[length:var(--fs-badge)] bg-[color:var(--bg-secondary)] border border-[color:var(--border-color)] text-[color:var(--text-secondary)] p-3 rounded-xl">
               <span className="font-semibold block mb-2">Modo Offline (CSV)</span>
               <button 
                 onClick={() => setIsConfiguringSheets(true)}
-                className="w-full bg-white/10 hover:bg-white/20 text-white py-1.5 rounded transition-colors text-center"
+                className="w-full bg-[color:var(--bg-tertiary)] hover:bg-[color:var(--sami-gray-100)] text-[color:var(--text-primary)] py-1.5 rounded transition-colors text-center font-medium"
               >
                 Conectar Google Sheets
               </button>
@@ -164,11 +164,11 @@ export default function App() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 z-10 relative">
         {/* Topbar */}
-        <header className="h-[72px] border-b border-white/5 flex items-center justify-between px-8 bg-transparent">
+        <header className="h-[72px] border-b border-[color:var(--border-color)] flex items-center justify-between px-8 bg-[color:var(--bg-primary)]">
           <div className="flex items-center gap-2 text-sm">
-            <span className="text-slate-500">Workspace</span> 
-            <span className="text-slate-600">/</span> 
-            <span className="text-slate-200 font-medium">
+            <span className="text-[color:var(--text-secondary)]">Workspace</span> 
+            <span className="text-[color:var(--border-color)]">/</span> 
+            <span className="text-[color:var(--text-primary)] font-semibold text-[length:var(--fs-subtitle)]">
               {accessToken ? 'Integração Google Sheets' : 'Product Bugs v7 (CSV Local)'}
             </span>
           </div>
@@ -177,20 +177,20 @@ export default function App() {
             <div className="flex items-center gap-4">
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Search size={14} className="text-slate-500 group-focus-within:text-slate-300 transition-colors" />
+                  <Search size={14} className="text-[color:var(--text-secondary)] group-focus-within:text-[color:var(--sami-coral)] transition-colors" />
                 </div>
                 <input
                   type="text"
                   placeholder="Search tasks..."
-                  className="bg-white/[0.03] border border-white/[0.05] hover:border-white/[0.1] focus:border-white/[0.2] focus:bg-white/[0.05] text-slate-200 text-sm rounded-lg pl-9 pr-4 py-2 w-64 outline-none transition-all placeholder:text-slate-500"
+                  className="bg-[color:var(--bg-secondary)] border border-[color:var(--border-color)] focus:border-[color:var(--sami-coral)] text-[color:var(--text-primary)] text-[length:var(--fs-subtitle)] rounded-lg pl-9 pr-4 py-2 w-64 outline-none transition-all placeholder:text-[color:var(--text-secondary)]"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
               <div className="flex items-center gap-2">
-                <Filter size={14} className="text-slate-500" />
+                <Filter size={14} className="text-[color:var(--text-secondary)]" />
                 <select 
-                  className="bg-transparent text-slate-300 text-sm font-medium outline-none cursor-pointer hover:text-white transition-colors [&>option]:bg-[#1a1d27]"
+                  className="bg-transparent text-[color:var(--text-primary)] text-[length:var(--fs-subtitle)] font-medium outline-none cursor-pointer transition-colors [&>option]:bg-[color:var(--bg-primary)]"
                   value={severityFilter}
                   onChange={(e) => setSeverityFilter(e.target.value)}
                 >

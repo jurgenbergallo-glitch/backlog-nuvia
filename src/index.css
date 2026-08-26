@@ -1,23 +1,58 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+:root {
+  --sami-coral:       #FF5751;
+  --sami-coral-light: #FF7974;
+  --sami-coral-tint1: #FF9A97;
+  --sami-coral-tint2: #FFBCB9;
+  --sami-coral-tint3: #FFDDDC;
+  --sami-coral-bg:    #FFF2F2;
+
+  --sami-red:         #C81F2A;
+  --sami-red-dark:    #9A1820;
+  --sami-red-medium:  var(--sami-red);
+  
+  --sami-white:       #FFFFFF;
+  --sami-gray-100:    #F7F7F7;
+  --sami-gray-300:    #CCCCCC;
+  --sami-gray-500:    #999999;
+  --sami-gray-600:    #666666;
+  --sami-gray-800:    #333333;
+  --sami-black:       #000000;
+
+  --bg-primary:       #FFFFFF;
+  --bg-secondary:     #F9FAFB;
+  --bg-tertiary:      #F3F4F6;
+  --border-color:     #E5E7EB;
+  
+  --text-primary:     #1F2937;
+  --text-secondary:   #6B7280;
+  
+  --fs-meta:          0.6875rem;
+  --fs-badge:         0.75rem;
+  --fs-table-body:    0.8125rem;
+  --fs-subtitle:      0.875rem;
+  --fs-card-title:    1rem;
+  --fs-section-title: 1rem;
+}
+
 body {
-  background-color: #0b0f19;
-  background-image: radial-gradient(circle at 50% -20%, #2b3252 0%, #0b0f19 60%);
-  background-attachment: fixed;
-  color: #e2e8f0;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
-
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.15);
   border-radius: 20px;
 }
