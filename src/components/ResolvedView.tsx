@@ -28,14 +28,21 @@ export const ResolvedView = ({ bugs }: { bugs: Bug[] }) => {
     }
     
     if (severityFilter !== 'Todos') {
-      resolved = resolved.filter(b => b.severity === severityFilter);
+      resolved = resolved.filter(b => b.severity?.toLowerCase().includes(severityFilter.toLowerCase()));
     }
     
     if (sortBy === 'criticidade') {
       resolved = [...resolved].sort((a, b) => {
-        const weightA = SEVERITY_WEIGHT[a.severity] ?? -1;
-        const weightB = SEVERITY_WEIGHT[b.severity] ?? -1;
-        return weightB - weightA;
+        const getWeight = (sev: string) => {
+          if (!sev) return 0;
+          const s = sev.toLowerCase();
+          if (s.includes('crítico') || s.includes('critico')) return 4;
+          if (s.includes('alto')) return 3;
+          if (s.includes('médio') || s.includes('medio')) return 2;
+          if (s.includes('baixo')) return 1;
+          return 0;
+        };
+        return getWeight(b.severity) - getWeight(a.severity);
       });
     }
 

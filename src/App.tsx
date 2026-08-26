@@ -88,7 +88,7 @@ export default function App() {
         bug.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         bug.id?.toLowerCase().includes(searchQuery.toLowerCase());
       
-      const matchesSeverity = severityFilter === 'Todos' || bug.severity === severityFilter;
+      const matchesSeverity = severityFilter === 'Todos' || (bug.severity && bug.severity.toLowerCase().includes(severityFilter.toLowerCase()));
       
       return matchesSearch && matchesSeverity;
     });
